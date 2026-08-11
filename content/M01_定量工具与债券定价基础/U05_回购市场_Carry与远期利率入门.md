@@ -104,9 +104,23 @@ where $X_n$ is the discount factor for time $n$. Spot rates are exactly the "zer
 
 【译】即期利率（零息利率）$s_n$是能正确为单笔现金流（时点n）定价的贴现率——即假想的n年期零息债券的收益率：$X_n=1/(1+s_n/2)^{2n}$，其中$X_n$为时点n的贴现因子。即期利率正是本单元上文无套利远期利率公式所要求输入的"零息利率"R1/R2。
 
+**Worked example: converting between spot rate and discount factor**
+Using the semiannual-compounding definition above, suppose the 5-year spot rate is $s_5=4.20\%$. The 5-year discount factor is directly $X_5=1/(1+0.042/2)^{10}=1/(1.021)^{10}\approx0.8116$ — meaning \$1 promised in 5 years is worth about \$0.8116 today. Going the other way, if a 5-year zero-coupon instrument is observed trading at a price of 81.16 (per 100 face), first read off the discount factor $X_5=0.8116$, then invert the formula: $s_5=2\left[(1/X_5)^{1/10}-1\right]=2\left[(1/0.8116)^{0.1}-1\right]\approx4.20\%$. Rate-to-DF and DF-to-rate are simply inverses of each other, and converting freely between "a discount factor," "a zero rate," and "a zero-coupon price" is the single most common piece of desk-level mental math in curve work.
+
+【译】速算案例：即期利率与贴现因子的互相转换：沿用上面的半年复利定义，假设5年期即期利率$s_5=4.20\%$。5年期贴现因子直接可得$X_5=1/(1+0.042/2)^{10}=1/(1.021)^{10}\approx0.8116$——即今天5年后到期的1美元约值0.8116美元。反过来，若观察到某只5年期零息工具的交易价格为81.16（面值100），先读出贴现因子$X_5=0.8116$，再反解公式：$s_5=2[(1/X_5)^{1/10}-1]=2[(1/0.8116)^{0.1}-1]\approx4.20\%$。利率→贴现因子与贴现因子→利率互为逆运算，能在"贴现因子""即期利率""零息价格"三者间自由换算，是曲线相关工作中交易台最常用的心算能力。
+
+**The same conversion in continuous-compounding form (a fast approximation, not the exact pricing convention)**
+For quick mental estimates — not for actual pricing, where the semiannual convention above is exact — desks often reach for the continuous-compounding shortcut introduced in U2③'s differential form of discounting: $X_n\approx e^{-s_n\cdot n}$, and inverting, $s_n\approx-\ln(X_n)/n$. Applied to the same example: $X_5\approx e^{-0.042\times5}=e^{-0.21}\approx0.8106$ — within about a tenth of a point of the exact semiannual value (0.8116) above, which is typical: the continuous approximation is fast but not exact, and the gap widens slightly at longer maturities and higher rate levels.
+
+【译】用连续复利形式做同一换算（快速近似，非精确定价惯例）：若只需快速估算——而非实际定价（此时应使用上面精确的半年复利惯例）——交易台常借助U2③"贴现的微分形式"中引入的连续复利速算：$X_n\approx e^{-s_n\cdot n}$，反解得$s_n\approx-\ln(X_n)/n$。代入同一例子：$X_5\approx e^{-0.042\times5}=e^{-0.21}\approx0.8106$——与上面精确的半年复利值（0.8116）相差约十分之一个点，这是典型情形：连续复利近似速度快但不精确，期限越长、利率水平越高，误差略微扩大。
+
 **Why par rate and spot rate diverge once the curve isn't flat**: a par bond's price blends *all* of its cash flows together, so the par rate is effectively a **weighted average of the spot rates** across every one of the bond's coupon dates (weighted by each cash flow's discounted size). On an upward-sloping curve, the bond's earlier (shorter-tenor) cash flows get discounted at *lower* short-end spot rates, which pulls the blended par yield *below* the pure long-tenor spot rate — so spot rates run **above** par rates at the same maturity, with the gap widening the longer the tenor and the steeper the curve. Only on a completely flat curve do the three curves (par, spot, forward) coincide.
 
 【译】为何曲线不平坦时平价利率与即期利率会出现分化：平价债券的价格把其*全部*现金流混合在一起定价，因此平价利率实际上是该债券每个付息日对应即期利率的加权平均（按各笔现金流的贴现规模加权）。在向上倾斜的曲线上，债券较早期（较短期限）的现金流会用*更低*的短端即期利率贴现，这会把混合后的平价收益率拉低到纯长端即期利率*之下*——因此同一到期日，即期利率通常*高于*平价利率，且期限越长、曲线越陡，差距越大。只有在完全平坦的曲线上，平价、即期、远期三条曲线才会重合。
+
+**A memorable ordering rule for the three curves**: on any upward-sloping curve, **forward > spot > par** at a given maturity — forwards sit furthest out because they're a *marginal* rate (not blended with anything), while par sits furthest in because its early coupons pull the blended yield down, exactly as explained above; on a downward-sloping (inverted) curve the ordering flips to **par > spot > forward**; on a completely flat curve all three coincide. This ordering is a fast sanity check on any bootstrapped curve: if the computed spot or forward curve doesn't respect it given the shape of the input par curve, there's almost certainly a bootstrapping or interpolation error.
+
+【译】三条曲线的一个好记排序规则：在任何向上倾斜的曲线上，同一到期日必然满足远期利率>即期利率>平价利率——远期利率最靠外，因为它是纯粹的*边际*利率（不与任何其他利率混合）；平价利率最靠内，因为其早期票息会把混合收益率向下拉，原理与上文完全一致；在向下倾斜（倒挂）的曲线上，排序反转为平价利率>即期利率>远期利率；在完全平坦的曲线上，三者重合。这一排序是检验任何自举出的曲线是否正确的快速判据：若算出的即期或远期曲线在给定平价曲线形状下不满足这一排序，几乎可以肯定是自举或插值环节出了错误。
 
 **The bootstrapping algorithm, formalized as an explicit recursion**
 Given a series of market par rates $y_1,y_2,\dots,y_N$ (at successive maturities), solve recursively for the discount factors $X_1,X_2,\dots,X_N$ (equivalently, the spot rates $s_1,\dots,s_N$). **Step 1** ($n=1$): with only one cash flow, the par rate and spot rate coincide, so $X_2=1/(1+y_1/2)^2$ directly.
