@@ -1,0 +1,172 @@
+/* ==========================================================================
+   Interest Rate Handbook — Print / PDF stylesheet
+   Light-mode only (fixed colors, no theme toggle) — optimized for a
+   headless-Chrome --print-to-pdf pass, not for on-screen browsing.
+   ========================================================================== */
+
+@page {
+  size: A4;
+  margin: 20mm 16mm 18mm;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  color: #1a1f29;
+  background: #fff;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+a { color: #163d82; text-decoration: none; }
+
+/* ---------------- Cover page ---------------- */
+.pdf-cover {
+  min-height: 240mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  page-break-after: always;
+  break-after: page;
+}
+.pdf-cover-kicker {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8b93a1;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+.pdf-cover h1 { font-size: 42px; margin: 0 0 18px; color: #12213f; }
+.pdf-cover-sub { font-size: 15px; line-height: 1.8; color: #5b6472; max-width: 520px; }
+.pdf-cover-stats { display: flex; gap: 40px; margin: 40px 0; }
+.pdf-cover-stats div { display: flex; flex-direction: column; }
+.pdf-cover-stats b { font-size: 30px; color: #163d82; }
+.pdf-cover-stats span { font-size: 12px; color: #8b93a1; text-transform: uppercase; letter-spacing: 0.05em; }
+.pdf-cover-footnote { font-size: 12px; color: #8b93a1; margin-top: 30px; }
+
+/* ---------------- Table of contents ---------------- */
+.pdf-toc { page-break-after: always; break-after: page; }
+.pdf-toc h2 { font-size: 24px; margin: 0 0 20px; color: #12213f; }
+.pdf-toc-part {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #163d82;
+  margin: 22px 0 6px;
+  padding-top: 10px;
+  border-top: 1px solid #e2e5ea;
+}
+.pdf-toc-part:first-of-type { border-top: none; padding-top: 0; }
+.pdf-toc-module a { font-size: 14.5px; font-weight: 700; color: #1a1f29; }
+.pdf-toc-units { list-style: none; margin: 4px 0 10px; padding-left: 14px; }
+.pdf-toc-units li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  padding: 2px 0;
+  border-bottom: 1px dotted #e2e5ea;
+}
+.pdf-toc-units a { color: #384252; }
+.pdf-toc-dur { color: #8b93a1; flex-shrink: 0; }
+
+/* ---------------- Module divider ---------------- */
+.pdf-module-divider {
+  page-break-before: always;
+  break-before: page;
+  page-break-after: always;
+  break-after: page;
+  padding-top: 60mm;
+}
+.pdf-module-part { font-size: 12px; color: #8b93a1; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
+.pdf-module-divider h2 { font-size: 30px; color: #12213f; margin: 0; }
+
+/* ---------------- Unit ---------------- */
+/* Chapter (module) breaks are forced above; units flow continuously within
+   a module — forcing a full page break per unit wasted roughly half of
+   every page. A rule + generous top margin marks the boundary instead, and
+   page-break-inside:avoid on the title block keeps it from being orphaned
+   at the bottom of a page. */
+.pdf-unit { margin-top: 34px; padding-top: 22px; border-top: 2px solid #e2e5ea; }
+.pdf-unit:first-of-type { margin-top: 0; padding-top: 0; border-top: none; }
+.pdf-unit-header-block { page-break-inside: avoid; page-break-after: avoid; }
+.pdf-unit-kicker { font-size: 11.5px; color: #8b93a1; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+.pdf-unit-title { font-size: 22px; margin: 0 0 10px; color: #12213f; }
+.pdf-unit-meta {
+  display: flex;
+  gap: 18px;
+  font-size: 11.5px;
+  color: #5b6472;
+  border-bottom: 1px solid #e2e5ea;
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+}
+.pdf-unit-meta b { color: #1a1f29; }
+
+/* ---------------- Section ---------------- */
+.pdf-section { margin-bottom: 18px; page-break-inside: auto; }
+.pdf-section-heading {
+  font-size: 15.5px;
+  color: #163d82;
+  margin: 22px 0 10px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #eaf0fb;
+  page-break-after: avoid;
+}
+.pdf-section-num { margin-right: 6px; }
+
+/* ---- Prose inside section bodies (mirrors css/style.css .section-body) ---- */
+.pdf-section-body p { line-height: 1.75; margin: 0 0 10px; font-size: 12.5px; orphans: 3; widows: 3; }
+.pdf-section-body ul, .pdf-section-body ol { padding-left: 20px; line-height: 1.75; font-size: 12.5px; margin: 0 0 10px; }
+.pdf-section-body li { margin: 3px 0; }
+.pdf-section-body strong { color: #12213f; }
+.pdf-section-body hr { display: none; }
+
+.table-scroll { margin: 8px 0 12px; page-break-inside: avoid; }
+.pdf-section-body table { width: 100%; border-collapse: collapse; margin: 0; font-size: 11px; page-break-inside: avoid; }
+.pdf-section-body th, .pdf-section-body td { border: 1px solid #d7dbe2; padding: 5px 7px; text-align: left; vertical-align: top; line-height: 1.5; }
+.pdf-section-body th { background: #eef1f6; font-weight: 700; }
+.pdf-section-body tr:nth-child(even) td { background: #fafbfc; }
+
+.pdf-section-body img { max-width: 100%; height: auto; display: block; margin: 10px auto; border: 1px solid #e2e5ea; }
+
+.pdf-section-body code {
+  background: #eef1f6;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 0.92em;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1.5px 7px;
+  border-radius: 5px;
+  margin-right: 6px;
+  white-space: nowrap;
+}
+.tag-core { background: #e3edfb; color: #1c4c96; }
+.tag-extend { background: #f1e7fa; color: #6b3fa0; }
+.tag-practice { background: #e2f5ea; color: #16794a; }
+
+.katex-display { overflow-x: visible; padding: 4px 0; page-break-inside: avoid; font-size: 0.94em; }
+.katex { font-size: 1em; }
+
+/* ---- Inline Chinese translation (always visible in print, unlike the
+   click-to-reveal behavior of the on-screen app) ---- */
+.pdf-zh-inline {
+  margin: -4px 0 12px;
+  padding: 5px 10px;
+  border-left: 3px solid #7aa8f5;
+  background: #f4f7fd;
+  border-radius: 0 5px 5px 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #454e5f;
+  page-break-inside: avoid;
+}

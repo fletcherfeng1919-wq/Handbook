@@ -1,0 +1,14 @@
+# Copyrighted source textbook/report PDFs — never commit
+sources/
+
+# Generated build artifacts — regenerate via build/build.py and build/make_pdf.py
+dist/
+
+# Python virtual environment
+build/venv/
+build/__pycache__/
+__pycache__/
+*.pyc
+
+# OS cruft
+.DS_Store

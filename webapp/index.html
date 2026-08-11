@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interest Rate Handbook — Interactive Learning System</title>
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ Top toolbar ============ -->
+<header class="topbar">
+  <button id="navToggle" class="icon-btn" title="Toggle table of contents" aria-label="Toggle table of contents">☰</button>
+  <div class="brand">
+    <span class="brand-title">Interest Rate Handbook</span>
+    <span class="brand-sub">Jha, <i>Interest Rate Markets</i> × Fabozzi, <i>Handbook of Fixed Income Securities</i> × BofA Global Rates Primer Library</span>
+  </div>
+
+  <div class="search-wrap">
+    <input id="searchInput" type="text" placeholder="Search terms / unit titles… (e.g. duration, swap spread, carry)" autocomplete="off">
+    <div id="searchResults" class="search-results hidden"></div>
+  </div>
+
+  <div class="progress-wrap" title="Reading progress">
+    <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+    <span id="progressLabel" class="progress-label">0 / 0</span>
+  </div>
+
+  <button id="themeToggle" class="icon-btn" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">🌓</button>
+</header>
+
+<div class="layout">
+
+  <!-- ============ Sidebar table of contents ============ -->
+  <nav id="sidebar" class="sidebar">
+    <div id="navTree" class="nav-tree"><!-- generated dynamically by app.js --></div>
+  </nav>
+  <div id="sidebarScrim" class="sidebar-scrim hidden"></div>
+  <button id="highlightFab" class="highlight-fab hidden">🖍 Highlight</button>
+
+  <!-- ============ Main content area ============ -->
+  <main id="content" class="content">
+    <div class="welcome" id="welcomeScreen">
+      <h1>Interest Rate Handbook</h1>
+      <p>A structured learning system built from Siddhartha Jha's <i>Interest Rate Markets: A Practical Approach to Fixed Income</i>
+         and Frank J. Fabozzi's <i>The Handbook of Fixed Income Securities</i> —
+         roughly 28 hours across 35 units (33 content units plus a summary and a glossary), interleaved by theme across both books.</p>
+      <p><b>Part B</b> is built from BofA Global Research's <i>Rates primer library: summer '25 edition</i> —
+         20-plus original global-rates research notes, reorganized by theme into US / EU / UK / JP / Global / Technicals units,
+         each with a one-click link to the original source PDF.</p>
+      <p>Choose a unit from the left-hand menu to begin, or use the search box above to look up a term.</p>
+      <div class="legend">
+        <div class="legend-item"><span class="tag tag-core">Core Textbook Conclusion</span> Drawn directly from the two source handbooks</div>
+        <div class="legend-item"><span class="tag tag-extend">Extended Content</span> Industry-standard background / academic extensions</div>
+        <div class="legend-item"><span class="tag tag-practice">Market Practice Note</span> Trading-desk / portfolio-management perspective</div>
+        <div class="legend-item">Click any paragraph to reveal its Chinese translation</div>
+        <div class="legend-item">📝 <b>Notes</b> button on each unit for free-form notes, and a small ✎ next to any paragraph for margin annotations — both saved in your browser and still there next time you open this page</div>
+        <div class="legend-item">🖍 Select any text to highlight it — click a highlight to remove it</div>
+      </div>
+    </div>
+    <article id="unitView" class="unit-view hidden"><!-- generated dynamically by app.js --></article>
+  </main>
+
+</div>
+
+<script src="lib/katex/katex.min.js"></script>
+<script src="lib/katex/auto-render.min.js"></script>
+
+<!-- Content data files: one per module, added as they're built -->
+<script src="js/content/m01.js"></script>
+<script src="js/content/m02.js"></script>
+<script src="js/content/m03.js"></script>
+<script src="js/content/m04.js"></script>
+<script src="js/content/m05.js"></script>
+<script src="js/content/m06.js"></script>
+<script src="js/content/m07.js"></script>
+<script src="js/content/m08.js"></script>
+<script src="js/content/m09.js"></script>
+<script src="js/content/m10.js"></script>
+
+<script src="js/content/r01.js"></script>
+<script src="js/content/r02.js"></script>
+<script src="js/content/r03.js"></script>
+<script src="js/content/r04.js"></script>
+<script src="js/content/r05.js"></script>
+<script src="js/content/r06.js"></script>
+
+<script src="js/app.js"></script>
+</body>
+</html>
