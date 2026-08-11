@@ -237,13 +237,38 @@ $$
 
 【译】简要推导：这一等价关系并非独立结果——它正是下文公式2.3拆解中的"carry"那一半：carry即$F(\Delta t,T-\Delta t)-R(T)$这一项，也就是"你将滑落到的点位的远期收益率"减去"你当前持有点位的即期收益率"。完整拆解（carry与rolldown一并给出）及其推导见下文公式2.3。
 
-**Carry + Rolldown (Equation 2.3)**
+**Rolldown, defined directly in yield terms**
+$$
+\text{Rolldown (yield terms)}=y(T)-y(T-\Delta t)
+$$
+Unlike carry above — which starts life as a price/cash quantity (coupon income minus financing cost) and only gets converted *into* yield terms via modified duration — rolldown is naturally a **yield-space** quantity from the start: it's simply the gap between today's curve yield at your current maturity $T$ and today's curve yield at the point you'll have rolled down to, $T-\Delta t$, read directly off today's curve under the static-curve assumption. This is exactly the "rolldown" term already sitting in Equation 2.3's breakdown just below (there, specifically, $R(\text{10Y})-R(\text{9Y9M})$).
+
+【译】Rolldown，直接以收益率形式定义：Rolldown(收益率项)＝y(T)－y(T-Δt)。与上文的carry不同——carry天生是一个价格/现金量（票息收入减融资成本），要靠修正久期才能换算*成*收益率——rolldown从一开始就天然是一个收益率空间的量：它就是今天曲线上、你当前持有期限T对应的收益率，与今天曲线上你将滑落到的期限T-Δt对应的收益率，二者之差，在曲线不变假设下直接从今天的曲线上读出。这正是下文公式2.3拆解中已经出现的"rolldown"那一项（在具体例子中即R(10Y)－R(9Y9M)）。
+
+**Brief derivation**: this is a direct reading of the static-curve assumption, not an algebraic derivation. "The curve doesn't move" means that, $\Delta t$ from now, the yield your (aged) bond trades at is — by definition — today's yield at the shorter maturity $T-\Delta t$; rolldown is simply the gap between that future yield and your bond's current yield $y(T)$.
+
+【译】简要推导：这不是一个代数推导，而是对"曲线不变"假设的直接解读。"曲线不动"意味着：Δt之后，你（已老化的）债券所处的收益率，按定义就是今天曲线上更短期限T-Δt对应的收益率；rolldown就是这一未来收益率与债券当前收益率y(T)之间的差距。
+
+**Converting rolldown into a price/dollar gain**
+$$
+\text{Rolldown (price terms)}\approx\text{ModDur}\times P_{\text{dirty}}\times\left[y(T)-y(T-\Delta t)\right]
+$$
+This is the mirror image of "Carry converted to yield terms" above, run in the opposite direction: carry starts in price space and gets converted *to* yield space, while rolldown starts in yield space and gets converted *to* price space — together the two formulas cover both directions of the same price/yield relationship.
+
+【译】把rolldown换算为价格/美元收益：Rolldown(价格项)≈修正久期×全价×[y(T)－y(T-Δt)]。这是上文"Carry换算为收益率术语"的镜像，方向相反：carry从价格空间出发，换算*成*收益率空间；rolldown则从收益率空间出发，换算*成*价格空间——两个公式合在一起，覆盖了价格-收益率关系的两个方向。
+
+**Brief derivation**: modified duration's definition, $\Delta P/P\approx-\text{ModDur}\times\Delta y$, converts a yield change directly into a price change. Here the yield change experienced as the bond ages is $\Delta y=y(T-\Delta t)-y(T)$ (negative on an upward-sloping curve, since the bond rolls down to a lower yield), so $\Delta P\approx-\text{ModDur}\times P\times\left[y(T-\Delta t)-y(T)\right]=\text{ModDur}\times P\times\left[y(T)-y(T-\Delta t)\right]$ — a positive price gain exactly when the curve is upward-sloping, matching the intuition in ②'s original rolldown description.
+
+【译】简要推导：修正久期的定义$\Delta P/P\approx-\text{ModDur}\times\Delta y$可以把收益率变动直接换算为价格变动。这里债券随老化经历的收益率变动为$\Delta y=y(T-\Delta t)-y(T)$（在向上倾斜的曲线上为负，因为债券滑落到更低收益率），因此$\Delta P\approx-\text{ModDur}\times P\times[y(T-\Delta t)-y(T)]=\text{ModDur}\times P\times[y(T)-y(T-\Delta t)]$——曲线向上倾斜时恰好为正的价格收益，与②中rolldown最初的直觉描述一致。
+
+**Carry + Rolldown, integrated (Equation 2.3)**
+Having defined carry and rolldown separately above — one native to price space, one native to yield space — the two combine into a single yield-space identity:
 $$
 \underbrace{(\text{3M forward 9Y9M rate}-\text{10Y rate})}_{\text{carry}}+\underbrace{(\text{10Y rate}-\text{9Y9M rate})}_{\text{rolldown}}=\text{3M forward 9Y9M rate}-\text{9Y9M rate}
 $$
 Intuition: the 10-year rate itself cancels out on both sides of the equation, so carry + rolldown ultimately reduces to just the gap between "the forward rate, three months from now, at the duration point you'll have rolled down to" and "that same point's spot rate today" — which is also why the market colloquially lumps carry and rolldown together and just calls the combination "carry."
 
-【译】Carry+Rolldown（公式2.3）：直觉是等式两边的10年利率本身相互抵消，故carry+rolldown最终归结为"三个月后、你已滑落到的久期点的远期利率"与"该点当前即期利率"之差——这也是为何市场口语上常把carry和rolldown合并统称为"carry"的原因。
+【译】Carry与Rolldown的整合（公式2.3）：在上文分别给出carry（天生属于价格空间）与rolldown（天生属于收益率空间）各自的公式之后，二者可以合并为一个统一的收益率空间恒等式。直觉是等式两边的10年利率本身相互抵消，故carry+rolldown最终归结为"三个月后、你已滑落到的久期点的远期利率"与"该点当前即期利率"之差——这也是为何市场口语上常把carry和rolldown合并统称为"carry"的原因。
 
 **Generalizing Equation 2.3 to any holding period and starting maturity**
 Equation 2.3 above is really just the specific case $\Delta t=3\text{M}$, $T=10\text{Y}$ of a fully general identity. For a spot instrument at maturity $T$ held for a holding period $\Delta t$, the exact same cancellation logic gives:
